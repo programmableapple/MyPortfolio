@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rami Khayata — Software Developer</title>
+<title>Rami Khayata | Data Entry Specialist &amp; Full Stack Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,7 @@
   .nav-links li:nth-child(2) a::before { content: '02. '; color: var(--accent); }
   .nav-links li:nth-child(3) a::before { content: '03. '; color: var(--accent); }
   .nav-links li:nth-child(4) a::before { content: '04. '; color: var(--accent); }
+  .nav-links li:nth-child(5) a::before { content: '05. '; color: var(--accent); }
 
   /* ── HERO ── */
   .hero {
@@ -215,6 +216,36 @@
     color: var(--muted); background: var(--bg);
     border: 1px solid var(--border); border-radius: 0.2rem;
     padding: 0.18rem 0.45rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 1rem; }
+  .exp-card {
+    background: var(--surface); border-radius: 0.5rem;
+    padding: 2.25rem 2.5rem; border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: border-color 0.22s, background 0.22s;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    opacity: 0; transition: opacity 0.22s;
+  }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-card:hover { border-color: var(--border2); background: var(--surface2); }
+  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
+  .exp-role { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
+  .exp-role span { color: var(--accent); }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+  .exp-loc { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .exp-card ul { list-style: none; margin-bottom: 1.1rem; }
+  .exp-card li { position: relative; padding-left: 1.2rem; color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin-bottom: 0.3rem; }
+  .exp-card .proj-stack { margin-bottom: 0; }
+  .exp-card li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+  .current-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(100,255,218,0.08); color: var(--accent); border: 1px solid rgba(100,255,218,0.3);
+    border-radius: 2rem; padding: 0.15rem 0.6rem; vertical-align: middle; margin-left: 0.6rem;
   }
 
   /* ── PROJECTS ── */
@@ -403,9 +434,10 @@
 <!-- ── NAV ── -->
 <nav>
   <div class="container">
-    <div class="nav-logo">rami khayata</div>
+    <div class="nav-logo">MyPortfolio</div>
     <ul class="nav-links">
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -421,12 +453,12 @@
       <p class="hero-greeting">Hi, my name is</p>
       <h1>Rami Khayata.<br><span class="dim">I build things for the web.</span></h1>
       <p class="hero-sub">
-        An aspiring software developer specialising in building full-stack web applications with
-        <strong>React, Node.js & MongoDB</strong>. Passionate about clean MVC architecture,
-        scalable REST APIs, and shipping products that matter.
+        A bilingual <strong>Data Entry Specialist</strong> and full-stack web developer. I keep large
+        volumes of applicant and employee data accurate and organized, and I build web applications with
+        <strong>React, Node.js & MongoDB</strong>, with a focus on clean MVC architecture and scalable REST APIs.
       </p>
       <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#experience" class="btn btn-primary">View My Experience</a>
         <a href="#contact" class="btn btn-ghost">Get in touch →</a>
       </div>
     </div>
@@ -440,10 +472,46 @@
 <!-- ── SKILLS ── -->
 <section id="skills" class="section-line">
   <div class="container">
-    <div class="sec-label">01. Technical Stack</div>
-    <h2 class="sec-title">What I build with</h2>
-    <p class="sec-desc">Focused on the MERN stack with an MVC-first mindset — clean separation of concerns, scalable structure, production-ready code.</p>
+    <div class="sec-label">01. Skills</div>
+    <h2 class="sec-title">What I work with</h2>
+    <p class="sec-desc">Accurate data entry and HR administration on one side, and the MERN stack with an MVC-first mindset on the other.</p>
     <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">▦</div>
+        <h3>Data Entry & Excel</h3>
+        <p>Entering, cleaning, and validating large volumes of applicant and employee data, and turning it into clear reports.</p>
+        <div class="skill-tags"><span class="skill-tag">VLOOKUP</span><span class="skill-tag">XLOOKUP</span><span class="skill-tag">COUNTIFS</span><span class="skill-tag">Pivot Tables</span><span class="skill-tag">Data Validation</span><span class="skill-tag">Conditional Formatting</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">✦</div>
+        <h3>HR & Recruitment</h3>
+        <p>Posting job ads, shortlisting candidates, scheduling interviews, and keeping employee records and insurance policies up to date.</p>
+        <div class="skill-tags"><span class="skill-tag">Job Posting</span><span class="skill-tag">Shortlisting</span><span class="skill-tag">Scheduling</span><span class="skill-tag">Insurance</span><span class="skill-tag">LinkedIn Content</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(233,196,106,0.08)">⛁</div>
+        <h3>SQL Databases</h3>
+        <p>Designing and maintaining relational databases for client and document tracking, with daily queries for search, updates, and reporting.</p>
+        <div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">JOINs</span><span class="skill-tag">CRUD</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⚙</div>
+        <h3>ERP & Internal Systems</h3>
+        <p>Working in internal HR databases and an embassy visa management system, plus the Odoo HR modules.</p>
+        <div class="skill-tags"><span class="skill-tag">Odoo</span><span class="skill-tag">Recruitment</span><span class="skill-tag">Employees</span><span class="skill-tag">Documents</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">✉</div>
+        <h3>MS Office & Email</h3>
+        <p>Everyday office tools for documents, mail merges, scheduling, and keeping a busy inbox under control.</p>
+        <div class="skill-tags"><span class="skill-tag">Word</span><span class="skill-tag">Mail Merge</span><span class="skill-tag">Outlook</span><span class="skill-tag">Access</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(233,196,106,0.08)">◐</div>
+        <h3>Communication</h3>
+        <p>Following up with candidates, workers, and other departments in Arabic and English, while keeping sensitive information confidential.</p>
+        <div class="skill-tags"><span class="skill-tag">Arabic (Native)</span><span class="skill-tag">English</span><span class="skill-tag">Confidentiality</span></div>
+      </div>
       <div class="skill-card">
         <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⚛</div>
         <h3>React</h3>
@@ -472,7 +540,7 @@
         <div class="skill-icon" style="background:rgba(87,203,255,0.08)">◻</div>
         <h3>Docker</h3>
         <p>Containerizing applications for consistent environments. Docker Compose for multi-service orchestration.</p>
-        <div class="skill-tags"><span class="skill-tag">Compose</span><span class="skill-tag">Containers</span><span class="skill-tag">Volumes</span></div>
+        <div class="skill-tags"><span class="skill-tag">Compose</span><span class="skill-tag">Containers</span><span class="skill-tag">Volumes</span><span class="skill-tag">Git</span><span class="skill-tag">Postman</span></div>
       </div>
       <div class="skill-card">
         <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⌘</div>
@@ -484,17 +552,95 @@
   </div>
 </section>
 
+<!-- ── EXPERIENCE ── -->
+<section id="experience" class="section-line">
+  <div class="container">
+    <div class="sec-label">02. Experience</div>
+    <h2 class="sec-title">Where I've worked</h2>
+    <p class="sec-desc">From recruitment data and HR administration to visa processing and backend development.</p>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-head">
+          <h3 class="exp-role">Data Entry Specialist <span>@ The Concept</span><span class="current-badge">Current</span></h3>
+          <div class="exp-date">July 2026 - Present</div>
+        </div>
+        <div class="exp-loc">Beirut, Lebanon</div>
+        <ul>
+          <li>Enter, update, and maintain large volumes of applicant and employee data in Excel and the company's internal databases, following data quality standards so every record stays accurate.</li>
+          <li>Post job ads on all hiring platforms, screen applications, and shortlist candidates.</li>
+          <li>Create LinkedIn content that promotes open roles and supports the company's hiring efforts.</li>
+          <li>Prepare and schedule meetings and interviews between candidates and managers.</li>
+          <li>Follow up with potential candidates, reply to existing workers by phone and email, and work with other departments to clarify missing or inconsistent information.</li>
+          <li>Retrieve data from different sources and make sure it is uploaded correctly, along with scanning, filing, and document management.</li>
+          <li>Keep insurance policies up to date and coordinate with the insurance broker on updates.</li>
+          <li>Help create company policies, processes, and internal documents, and keep all employee and applicant information confidential.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="chip chip-a">Excel</span>
+          <span class="chip chip-b">Recruitment</span>
+          <span class="chip chip-c">HR Databases</span>
+          <span class="chip chip-d">LinkedIn</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-head">
+          <h3 class="exp-role">Data Entry Specialist <span>@ Saudi Arabian Embassy</span></h3>
+          <div class="exp-date">March 2025 - April 2026</div>
+        </div>
+        <div class="exp-loc">Beirut, Lebanon</div>
+        <ul>
+          <li>Processed five categories of visa applications (Work, Family, Personal Invitation, Governmental Invitation, and Business Visit), making sure every file met embassy requirements before submission.</li>
+          <li>Maintained a relational SQL database of client profiles, passport details, visa types, and required documents, running daily INSERT, UPDATE, DELETE, and SELECT queries with JOINs.</li>
+          <li>Used the embassy's internal visa management system to track application status, document completeness, and approval workflow across departments.</li>
+          <li>Tracked required documents for each visa type, including Ikhraj Keid, criminal records, medical tests, authenticated certificates, and work contracts, and flagged missing items to applicants.</li>
+          <li>Managed the Mosadaqa certification process for work visa applicants, from creating online accounts to scanning and uploading educational certificates.</li>
+          <li>Communicated with applicants and other departments in Arabic and English, and kept sensitive personal and governmental information strictly confidential.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="chip chip-b">SQL</span>
+          <span class="chip chip-a">Visa Processing</span>
+          <span class="chip chip-c">Document Management</span>
+          <span class="chip chip-d">Confidentiality</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-head">
+          <h3 class="exp-role">Software Developer <span>@ Areeba Solutions</span></h3>
+          <div class="exp-date">June 2024 - October 2024</div>
+        </div>
+        <div class="exp-loc">Beirut, Lebanon</div>
+        <ul>
+          <li>Developed and maintained backend services with Node.js and Express following MVC architecture.</li>
+          <li>Built REST APIs for client applications and secure authentication flows using JWT with access and refresh tokens.</li>
+          <li>Worked with MongoDB for data modeling, query optimization, and performance tuning, and used Docker for deployment.</li>
+          <li>Solved complex issues with the team and tested API endpoints in Postman for stability.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="chip chip-c">Node.js</span>
+          <span class="chip chip-c">Express</span>
+          <span class="chip chip-b">MongoDB</span>
+          <span class="chip chip-d">Docker</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── PROJECTS ── -->
 <section id="projects" class="section-line">
   <div class="container">
-    <div class="sec-label">02. Work</div>
+    <div class="sec-label">03. Work</div>
     <h2 class="sec-title">Projects I've Built</h2>
-    <p class="sec-desc">Real applications built from scratch — each one a step forward in mastering the full stack.</p>
+    <p class="sec-desc">Real applications built from scratch, each one a step forward in mastering the full stack.</p>
     <div class="projects-list">
 
       <div class="proj-card">
         <div>
-          <div class="proj-num">01 — Marketplace App</div>
+          <div class="proj-num">01 / Marketplace App</div>
           <h3 class="proj-name">RamiKart</h3>
           <p class="proj-desc">A full-stack marketplace web application with a React frontend and a Node.js + Express backend. Structured with clean Frontend/Backend MVC separation. Includes a Postman collection for API testing and Docker Compose support for containerised deployment.</p>
           <div class="proj-stack">
@@ -515,8 +661,8 @@
 
       <div class="proj-card">
         <div>
-          <div class="proj-num">02 — FinTech App</div>
-          <h3 class="proj-name">Momentum — Financial Advisor</h3>
+          <div class="proj-num">02 / FinTech App</div>
+          <h3 class="proj-name">Momentum: Financial Advisor</h3>
           <p class="proj-desc">A premium financial management platform with a glassmorphism UI. Features real-time balance tracking, savings goal calculations, subscription detection, and beautiful data visualisations with Recharts. Secured with JWT authentication and Bcrypt password hashing. Full MERN stack.</p>
           <div class="proj-stack">
             <span class="chip chip-a">React 19</span>
@@ -537,9 +683,9 @@
 
       <div class="proj-card">
         <div>
-          <div class="proj-num">03 — Systems / Networking</div>
+          <div class="proj-num">03 / Systems &amp; Networking</div>
           <h3 class="proj-name">FileSharingPlatform</h3>
-          <p class="proj-desc">A client-server file sharing system built in Python. Supports uploading, downloading, deleting, and overwriting duplicate files. Features a Tkinter GUI on the client side and a custom server using Python's socket module — demonstrating an understanding of low-level networking and file I/O.</p>
+          <p class="proj-desc">A client-server file sharing system built in Python. Supports uploading, downloading, deleting, and overwriting duplicate files. Features a Tkinter GUI on the client side and a custom server using Python's socket module, showing an understanding of low-level networking and file I/O.</p>
           <div class="proj-stack">
             <span class="chip chip-b">Python</span>
             <span class="chip chip-b">Tkinter</span>
@@ -557,7 +703,7 @@
 
       <div class="proj-card">
         <div>
-          <div class="proj-num">04 — Client Project</div>
+          <div class="proj-num">04 / Client Project</div>
           <h3 class="proj-name">Attorney Portfolio Hub <span class="wip-badge">Work in Progress</span></h3>
           <p class="proj-desc">A professional web platform currently in active development, built as a centralised hub for attorneys. Full-stack MERN application structured with Docker Compose and a clean TypeScript codebase across both the frontend and backend.</p>
           <div class="proj-stack">
@@ -582,16 +728,17 @@
 <!-- ── ABOUT ── -->
 <section id="about" class="section-line">
   <div class="container">
-    <div class="sec-label">03. About</div>
-    <h2 class="sec-title">The developer behind the code</h2>
+    <div class="sec-label">04. About</div>
+    <h2 class="sec-title">The person behind the work</h2>
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm an aspiring junior software developer with hands-on experience building <strong>full-stack web applications</strong> using the MERN stack. I prefer structuring code the MVC way — clean, modular, and built to scale.</p>
+        <p>I'm a bilingual (Arabic/English) <strong>Data Entry Specialist</strong> at The Concept, where I manage applicant and employee data, support recruitment, and create LinkedIn content for hiring. Before that, I processed visa applications and maintained a SQL database at the Saudi Arabian Embassy.</p>
+        <p>I'm also a full-stack developer with hands-on experience building <strong>web applications</strong> using the MERN stack. I prefer structuring code the MVC way: clean, modular, and built to scale. I hold a BS in Computer Science from Haigazian University.</p>
         <p>My journey started with Python, exploring networking fundamentals and desktop GUI development. From there I moved into web development, where I found my passion for building APIs and <strong>reactive frontends</strong> that actually feel good to use.</p>
-        <p>I'm actively expanding into <strong>Docker and Linux virtualisation</strong> — understanding how apps are deployed and containerised is just as important to me as writing the code itself.</p>
+        <p>I'm actively expanding into <strong>Docker and Linux virtualisation</strong>, because understanding how apps are deployed and containerised is just as important to me as writing the code itself.</p>
         <div class="about-stats">
           <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects Built</div></div>
-          <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Languages</div></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Data Entry Roles</div></div>
           <div class="stat"><div class="stat-num">MVC</div><div class="stat-label">Architecture</div></div>
           <div class="stat"><div class="stat-num">MERN</div><div class="stat-label">Core Stack</div></div>
         </div>
@@ -625,17 +772,17 @@
 <section id="contact" class="section-line">
   <div class="container">
     <div class="contact-box">
-      <div class="sec-label" style="justify-content:center;margin-bottom:1.1rem;">04. What's Next?</div>
+      <div class="sec-label" style="justify-content:center;margin-bottom:1.1rem;">05. What's Next?</div>
       <h2>Get In <span>Touch</span></h2>
-      <p>I'm actively looking for junior developer roles where I can contribute, learn, and grow alongside a great team. My inbox is always open.</p>
+      <p>I'm open to opportunities in data entry, HR administration, and web development. My inbox is always open.</p>
       <div class="contact-links">
         <a href="https://github.com/programmableapple" target="_blank" class="contact-chip">
           <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="mailto:ramikhayataman@hotmail.com" class="contact-chip">
+        <a href="mailto:rami.khayata49@gmail.com" class="contact-chip">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          ramikhayataman@hotmail.com
+          rami.khayata49@gmail.com
         </a>
         <a href="https://www.linkedin.com/in/rami-khayata-60704a18a" target="_blank" class="contact-chip">
           <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -649,7 +796,7 @@
 <!-- ── FOOTER ── -->
 <footer>
   <div class="container">
-    <div class="footer-copy">© 2026 Rami Khayata — All rights reserved</div>
+    <div class="footer-copy">© 2026 Rami Khayata. All rights reserved</div>
     <div class="footer-copy">github.com/programmableapple</div>
   </div>
 </footer>
