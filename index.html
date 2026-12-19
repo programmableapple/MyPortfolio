@@ -4,568 +4,250 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rami Khayata | Data Entry Specialist &amp; Full Stack Developer</title>
+<meta name="description" content="Rami Khayata, Data Entry Specialist and full-stack web developer based in Beirut, Lebanon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:       #0a192f;
-    --surface:  #112240;
-    --surface2: #1d3461;
-    --border:   rgba(100,255,218,0.08);
-    --border2:  rgba(100,255,218,0.18);
-    --text:     #ccd6f6;
-    --muted:    #8892b0;
-    --accent:   #64ffda;
-    --accent2:  #57cbff;
-    --accent3:  #e9c46a;
-    --green:    #64ffda;
-    --amber:    #e9c46a;
+    --bg:        #121513;
+    --raise:     #171B18;
+    --ink:       #E4E7E0;
+    --body:      #C9CEC5;
+    --muted:     #8F978D;
+    --rule:      #272C28;
+    --rule-strong:#E4E7E0;
+    --navy:      #7D99CF;
+    --navy-dim:  #17223A;
+    --navy-deep: #1C3563;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'Familjen Grotesk', system-ui, sans-serif;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--body);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--navy-deep); color: var(--ink); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+  .mono { font-family: var(--mono); }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(18,21,19,0.94); border-bottom: 2px solid var(--rule-strong); }
+  header .wrap { display: flex; justify-content: space-between; align-items: baseline; padding-top: 20px; padding-bottom: 15px; }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .logo b { color: var(--navy); font-weight: 700; }
+  nav a { color: var(--body); text-decoration: none; margin-left: 28px; font-size: 15px; }
+  nav a { position: relative; transition: color .25s ease; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  nav a:hover { color: var(--ink); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; padding: 80px 0 72px; border-bottom: 1px solid var(--rule); }
+  h1 { font-size: 58px; line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; color: var(--ink); }
+  h1 span { color: var(--navy); }
+  .lede { margin-top: 26px; color: var(--muted); max-width: 530px; font-size: 18px; }
+  .lede strong { color: var(--body); font-weight: 500; }
+  .actions { margin-top: 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .btn { background: var(--ink); color: var(--bg); padding: 12px 20px; text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s; }
+  .btn:hover { background: var(--navy-deep); color: var(--ink); }
+  .link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-color: var(--navy); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .link:hover { color: var(--navy); }
+
+  .record { border-top: 2px solid var(--rule-strong); align-self: start; }
+  .cap { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 120px 1fr; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; color: var(--ink); }
+  .row dt { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 2px; }
+  .tag-now { display: inline-block; background: var(--navy-dim); color: var(--navy); font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
+
+  /* sections */
+  section { padding: 72px 0 24px; scroll-margin-top: 64px; }
+  .sh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; gap: 20px; }
+  h2 { font-size: 34px; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+  .count { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .head-row { display: grid; font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 10px 0; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+
+  /* experience */
+  .exp .head-row, .job { grid-template-columns: 190px 270px 1fr; column-gap: 16px; }
+  .job { display: grid; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .job .date { font-family: var(--mono); font-size: 13.5px; color: var(--ink); white-space: nowrap; padding-top: 2px; }
+  .job .date .tag-now { margin: 8px 0 0; display: table; }
+  .job .role strong { display: block; font-size: 18px; color: var(--ink); font-weight: 600; }
+  .job .role span { color: var(--muted); font-size: 15px; }
+  .job ul { list-style: none; }
+  .job li { padding-left: 18px; position: relative; margin-bottom: 7px; font-size: 15.5px; }
+  .job li::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 1.5px; background: var(--navy); }
+
+  /* skills */
+  .skills .head-row, .sk { grid-template-columns: 220px 1fr 230px; column-gap: 16px; }
+  .sk { display: grid; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+  .sk b { color: var(--ink); font-weight: 600; }
+  .sk .used { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 2px; }
+
+  /* projects */
+  .projects .head-row, .proj { grid-template-columns: 60px 1fr 220px; column-gap: 16px; }
+  .proj { display: grid; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .proj .no { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+  .proj h3 { font-size: 20px; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+  .proj h3 .kind { font-weight: 400; color: var(--muted); font-size: 15px; margin-left: 8px; }
+  .wip { font-family: var(--mono); font-size: 11.5px; color: #D9B26A; border: 1px solid #4A3F28; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+  .proj p { margin-top: 6px; font-size: 15.5px; max-width: 600px; }
+  .proj .gh { display: inline-block; margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--navy); text-underline-offset: 4px; }
+  .proj .gh:hover { color: var(--navy); }
+  .proj .stack { font-family: var(--mono); font-size: 12.5px; color: var(--muted); line-height: 1.75; padding-top: 4px; }
+  .proj .stack em { font-style: normal; color: var(--body); display: block; margin-bottom: 6px; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+  .about-grid p { margin-bottom: 16px; font-size: 17px; }
+  .about-grid p strong { color: var(--ink); font-weight: 500; }
+  .facts { border-top: 2px solid var(--rule-strong); align-self: start; }
+
+  /* contact */
+  .contact { padding: 96px 0 96px; }
+  .contact .big { font-size: 52px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--ink); max-width: 820px; }
+  .contact .big a { overflow-wrap: anywhere; color: var(--navy); text-decoration: none; border-bottom: 3px solid var(--navy); }
+  .contact p { margin-top: 22px; color: var(--muted); max-width: 560px; }
+  .elsewhere { margin-top: 36px; display: flex; gap: 28px; flex-wrap: wrap; }
+
+  footer { border-top: 2px solid var(--rule-strong); }
+  footer .wrap { display: flex; justify-content: center; text-align: center; padding-top: 18px; padding-bottom: 28px; font-family: var(--mono); font-size: 12px; color: var(--muted); gap: 16px; flex-wrap: wrap; }
+
+
+  /* generative hero art */
+  html { overflow-x: clip; }
+  .hero { position: relative; isolation: isolate; }
+  #hero-art canvas { display: block; }
+
+  .hero { padding: 88px 0 80px; align-items: start; }
+  .art-panel { border-top: 2px solid var(--rule-strong); }
+  #hero-art { height: 430px; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 900px) { #hero-art { height: 300px; } }
+
+
+  /* ── hover: every row behaves like a record being entered ── */
+  .job, .sk, .proj, .about-grid .row, .contact { position: relative; isolation: isolate; }
+  .job::before, .sk::before, .proj::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -14px; right: -14px;
+    background: var(--raise); opacity: 0; z-index: -2; transition: opacity .3s ease; }
+  .job::after, .sk::after, .proj::after {
+    content: ''; position: absolute; left: -14px; right: -14px; bottom: -1px; height: 1.5px;
+    background: var(--navy); transform: scaleX(0); transform-origin: left;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .job:hover::before, .sk:hover::before, .proj:hover::before { opacity: 1; }
+  .job:hover::after, .sk:hover::after, .proj:hover::after { transform: scaleX(1); }
+  .ledger-hover { position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; z-index: -1; pointer-events: none; }
+  .contact .ledger-hover { left: -40px; width: calc(100% + 80px); }
+
+  .job .date, .job .role strong, .job li, .sk b, .sk .used, .proj .no, .proj h3, .proj .stack em, .about-grid .row dt {
+    transition: color .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .job:hover .date { color: var(--navy); }
+  .job:hover .role strong, .proj:hover h3, .sk:hover b { transform: translateX(6px); }
+  .job:hover li { color: var(--ink); }
+  .job li::before { top: 11px; height: 2px; transition: width .4s cubic-bezier(.2,.7,.2,1); }
+  .job:hover li::before { width: 14px; }
+  .job li:nth-child(2)::before { transition-delay: .04s; } .job li:nth-child(3)::before { transition-delay: .08s; }
+  .job li:nth-child(4)::before { transition-delay: .12s; } .job li:nth-child(5)::before { transition-delay: .16s; }
+  .job li:nth-child(6)::before { transition-delay: .2s; }  .job li:nth-child(7)::before { transition-delay: .24s; }
+  .job li:nth-child(8)::before { transition-delay: .28s; }
+  .sk:hover .used { color: var(--navy); }
+  .proj .no::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--navy); margin-right: 8px; vertical-align: 2px; transform: scale(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover .no { color: var(--navy); }
+  .proj:hover .no::before { transform: scale(1); }
+  .proj:hover .stack em { color: var(--ink); }
+  .gh .arr { display: inline-block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover .gh .arr { transform: translateX(5px); }
+  .about-grid .row:hover dt { color: var(--navy); }
+
+  .btn { transition: background .2s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+  .btn:hover { transform: translateY(-2px); }
+  .link { transition: color .25s ease, text-underline-offset .3s ease; }
+  .link:hover { text-underline-offset: 8px; }
+  .contact .big a {
+    background-image: linear-gradient(var(--navy-deep), var(--navy-deep)); background-repeat: no-repeat;
+    background-position: 0 100%; background-size: 100% 0%;
+    transition: background-size .5s cubic-bezier(.2,.7,.2,1), color .3s ease; }
+  .contact .big a:hover { background-size: 100% 100%; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
   }
 
-  /* ── MESH GRADIENT ── */
-  .mesh {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 70% 50% at 10% 20%, rgba(100,255,218,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 60% at 90% 70%, rgba(87,203,255,0.05) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(233,196,106,0.02) 0%, transparent 70%);
-  }
 
-  /* ── NOISE ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
+  /* CV Reader process */
+  .process { list-style: none; margin-top: 16px; border-top: 1px solid var(--rule); max-width: 640px; }
+  .process li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .process .step { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; transition: color .3s ease; }
+  .process .step::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--navy); margin-right: 7px; vertical-align: 1px; transform: scale(0); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .process li:hover .step { color: var(--navy); }
+  .process li:hover .step::before { transform: scale(1); }
+  .process b { color: var(--ink); font-weight: 600; }
+  .private { font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--rule); padding: 1px 7px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
 
-  /* ── LAYOUT ── */
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; position: relative; z-index: 1; }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--border);
-    background: rgba(10,25,47,0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-  nav .container { display: flex; align-items: center; justify-content: space-between; }
-  .nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem; color: var(--muted);
-    text-decoration: none; letter-spacing: 0.1em;
-    text-transform: uppercase; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-  .nav-links li:nth-child(1) a::before { content: '01. '; color: var(--accent); }
-  .nav-links li:nth-child(2) a::before { content: '02. '; color: var(--accent); }
-  .nav-links li:nth-child(3) a::before { content: '03. '; color: var(--accent); }
-  .nav-links li:nth-child(4) a::before { content: '04. '; color: var(--accent); }
-  .nav-links li:nth-child(5) a::before { content: '05. '; color: var(--accent); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 8rem 0 5rem; position: relative;
-  }
-  .hero-inner { max-width: 800px; }
-
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(100,255,218,0.07);
-    border: 1px solid rgba(100,255,218,0.2);
-    border-radius: 2rem; padding: 0.35rem 1rem;
-    margin-bottom: 2rem;
-    animation: fadeUp 0.6s ease both;
-  }
-  .hero-tag::before { content: '●'; font-size: 0.45rem; animation: pulse 2s ease infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
-
-  .hero-greeting {
-    font-family: 'DM Mono', monospace;
-    font-size: 1rem; color: var(--accent);
-    letter-spacing: 0.05em; margin-bottom: 1.25rem;
-    animation: fadeUp 0.6s 0.05s ease both;
-  }
-
-  h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    line-height: 1.05; letter-spacing: -0.03em;
-    margin-bottom: 0.4rem;
-    animation: fadeUp 0.7s 0.1s ease both;
-  }
-  h1 .dim { color: var(--muted); }
-
-  .hero-sub {
-    font-size: 1.1rem; color: var(--muted);
-    max-width: 560px; line-height: 1.8;
-    margin: 1.5rem 0 2.5rem;
-    animation: fadeUp 0.7s 0.2s ease both;
-  }
-  .hero-sub strong { color: var(--text); font-weight: 400; }
-
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: 'DM Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.06em; text-decoration: none;
-    padding: 0.85rem 1.8rem; border-radius: 0.3rem;
-    transition: all 0.22s; cursor: pointer;
-  }
-  .btn-primary {
-    background: transparent; color: var(--accent);
-    border: 1px solid var(--accent);
-    box-shadow: 0 0 20px rgba(100,255,218,0.1);
-  }
-  .btn-primary:hover { background: rgba(100,255,218,0.08); box-shadow: 0 0 30px rgba(100,255,218,0.2); transform: translateY(-2px); }
-  .btn-ghost { color: var(--muted); border: 1px solid var(--border2); background: transparent; }
-  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-
-  /* ── SCROLL INDICATOR ── */
-  .scroll-hint {
-    position: absolute; bottom: 2.5rem; left: 2.5rem;
-    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-    font-family: 'DM Mono', monospace; font-size: 0.6rem;
-    color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase;
-    writing-mode: vertical-rl;
-    animation: fadeUp 1s 0.9s ease both;
-  }
-  .scroll-line {
-    width: 1px; height: 60px;
-    background: linear-gradient(to bottom, var(--muted), transparent);
-    animation: scrollAnim 1.8s ease infinite;
-  }
-  @keyframes scrollAnim {
-    0%{transform:scaleY(0);transform-origin:top}
-    50%{transform:scaleY(1);transform-origin:top}
-    51%{transform:scaleY(1);transform-origin:bottom}
-    100%{transform:scaleY(0);transform-origin:bottom}
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 6rem 0; position: relative; z-index: 1; }
-  .section-line { border-top: 1px solid var(--border); }
-
-  .sec-label {
-    font-family: 'DM Mono', monospace; font-size: 0.72rem;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 0.6rem;
-    display: flex; align-items: center; gap: 0.65rem;
-  }
-  .sec-label::after {
-    content: ''; flex: 1; max-width: 55px; height: 1px;
-    background: linear-gradient(to right, var(--accent), transparent);
-  }
-  .sec-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-    letter-spacing: -0.02em; margin-bottom: 0.8rem; color: var(--text);
-  }
-  .sec-desc { color: var(--muted); max-width: 500px; margin-bottom: 3rem; font-size: 0.95rem; }
-
-  /* ── SKILLS ── */
-  .skills-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1px; background: var(--border);
-    border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden;
-  }
-  .skill-card { background: var(--surface); padding: 1.75rem; transition: background 0.22s; }
-  .skill-card:hover { background: var(--surface2); }
-  .skill-icon {
-    width: 38px; height: 38px; border-radius: 0.4rem;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 0.9rem; font-size: 1.1rem;
-  }
-  .skill-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600; font-size: 0.92rem; margin-bottom: 0.4rem; color: var(--text);
-  }
-  .skill-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
-  .skill-tag {
-    font-family: 'DM Mono', monospace; font-size: 0.62rem;
-    color: var(--muted); background: var(--bg);
-    border: 1px solid var(--border); border-radius: 0.2rem;
-    padding: 0.18rem 0.45rem;
-  }
-
-  /* ── EXPERIENCE ── */
-  .exp-list { display: flex; flex-direction: column; gap: 1rem; }
-  .exp-card {
-    background: var(--surface); border-radius: 0.5rem;
-    padding: 2.25rem 2.5rem; border: 1px solid var(--border);
-    position: relative; overflow: hidden;
-    transition: border-color 0.22s, background 0.22s;
-  }
-  .exp-card::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-    background: linear-gradient(to bottom, var(--accent), var(--accent2));
-    opacity: 0; transition: opacity 0.22s;
-  }
-  .exp-card:hover::before { opacity: 1; }
-  .exp-card:hover { border-color: var(--border2); background: var(--surface2); }
-  .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
-  .exp-role { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
-  .exp-role span { color: var(--accent); }
-  .exp-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
-  .exp-loc { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
-  .exp-card ul { list-style: none; margin-bottom: 1.1rem; }
-  .exp-card li { position: relative; padding-left: 1.2rem; color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin-bottom: 0.3rem; }
-  .exp-card .proj-stack { margin-bottom: 0; }
-  .exp-card li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
-  .current-badge {
-    font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase;
-    background: rgba(100,255,218,0.08); color: var(--accent); border: 1px solid rgba(100,255,218,0.3);
-    border-radius: 2rem; padding: 0.15rem 0.6rem; vertical-align: middle; margin-left: 0.6rem;
-  }
-
-  /* ── PROJECTS ── */
-  .projects-list { display: flex; flex-direction: column; gap: 1rem; }
-  .proj-card {
-    background: var(--surface); border-radius: 0.5rem;
-    padding: 2.25rem 2.5rem;
-    display: grid; grid-template-columns: 1fr auto;
-    gap: 2rem; align-items: start;
-    border: 1px solid var(--border);
-    transition: border-color 0.22s, background 0.22s, transform 0.22s;
-    position: relative; overflow: hidden;
-  }
-  .proj-card::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-    background: linear-gradient(to bottom, var(--accent), var(--accent2));
-    opacity: 0; transition: opacity 0.22s;
-  }
-  .proj-card:hover::before { opacity: 1; }
-  .proj-card:hover { border-color: var(--border2); background: var(--surface2); transform: translateX(5px); }
-
-  .proj-num {
-    font-family: 'DM Mono', monospace; font-size: 0.62rem;
-    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.55rem;
-  }
-  .proj-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: 1.35rem;
-    letter-spacing: -0.02em; margin-bottom: 0.4rem; color: var(--text);
-  }
-  .wip-badge {
-    font-family: 'DM Mono', monospace; font-size: 0.55rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    background: rgba(233,196,106,0.12); color: var(--amber);
-    border: 1px solid rgba(233,196,106,0.3);
-    border-radius: 2rem; padding: 0.15rem 0.6rem;
-    vertical-align: middle; margin-left: 0.6rem;
-  }
-  .proj-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin-bottom: 1.1rem; max-width: 580px; }
-  .proj-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-  .chip {
-    font-family: 'DM Mono', monospace; font-size: 0.67rem;
-    letter-spacing: 0.04em; padding: 0.28rem 0.75rem;
-    border-radius: 2rem; border: 1px solid;
-  }
-  .chip-a { color: var(--accent);  border-color: rgba(100,255,218,0.3); background: rgba(100,255,218,0.07); }
-  .chip-b { color: var(--accent2); border-color: rgba(87,203,255,0.3);  background: rgba(87,203,255,0.07); }
-  .chip-c { color: var(--green);   border-color: rgba(100,255,218,0.25);background: rgba(100,255,218,0.05); }
-  .chip-d { color: var(--amber);   border-color: rgba(233,196,106,0.3); background: rgba(233,196,106,0.07); }
-
-  .gh-link {
-    font-family: 'DM Mono', monospace; font-size: 0.7rem;
-    letter-spacing: 0.05em; color: var(--muted);
-    text-decoration: none; display: inline-flex;
-    align-items: center; gap: 0.35rem; transition: color 0.2s;
-  }
-  .gh-link:hover { color: var(--accent); }
-  .gh-link svg { width: 13px; height: 13px; }
-
-  .proj-lang {
-    font-family: 'DM Mono', monospace; font-size: 0.62rem;
-    letter-spacing: 0.07em; color: var(--muted);
-    text-transform: uppercase; background: var(--bg);
-    border: 1px solid var(--border); padding: 0.35rem 0.85rem;
-    border-radius: 2rem; white-space: nowrap;
-    display: block; text-align: right; line-height: 1.9;
-  }
-
-  /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-  .about-text p { color: var(--muted); margin-bottom: 0.9rem; font-size: 0.925rem; line-height: 1.85; }
-  .about-text strong { color: var(--text); font-weight: 400; }
-  .about-stats {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border); border-radius: 0.5rem;
-    overflow: hidden; margin-top: 2rem;
-  }
-  .stat { background: var(--surface); padding: 1.35rem; }
-  .stat-num {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-    font-size: 2rem; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .stat-label {
-    font-family: 'DM Mono', monospace; font-size: 0.62rem;
-    letter-spacing: 0.08em; color: var(--muted);
-    text-transform: uppercase; margin-top: 0.2rem;
-  }
-  .learning-card {
-    background: var(--surface); border-radius: 0.5rem;
-    padding: 1.75rem; border: 1px solid var(--border);
-  }
-  .learning-card h3 {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
-    font-size: 0.95rem; margin-bottom: 1.1rem; color: var(--text);
-  }
-  .learn-item {
-    display: flex; align-items: center; gap: 0.65rem;
-    padding: 0.65rem 0; border-bottom: 1px solid var(--border);
-    font-size: 0.845rem; color: var(--muted);
-  }
-  .learn-item:last-child { border-bottom: none; }
-  .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-  .dot-a { background: var(--accent); }
-  .dot-b { background: var(--accent2); }
-  .dot-c { background: var(--amber); }
-  .gh-card {
-    margin-top: 1rem; background: var(--surface);
-    border-radius: 0.5rem; padding: 1.5rem;
-    border: 1px solid var(--border); transition: border-color 0.2s;
-  }
-  .gh-card:hover { border-color: var(--border2); }
-  .gh-card-label {
-    font-family: 'DM Mono', monospace; font-size: 0.62rem;
-    letter-spacing: 0.12em; color: var(--muted);
-    text-transform: uppercase; margin-bottom: 0.9rem;
-  }
-  .gh-card a {
-    display: flex; align-items: center; gap: 0.75rem;
-    text-decoration: none; color: var(--text);
-  }
-  .gh-card a svg { color: var(--accent); flex-shrink: 0; }
-  .gh-handle { font-weight: 400; font-size: 0.9rem; }
-  .gh-url { font-size: 0.72rem; color: var(--accent); font-family: 'DM Mono', monospace; margin-top: 0.1rem; }
-
-  /* ── CONTACT ── */
-  .contact-box {
-    background: var(--surface); border-radius: 0.75rem;
-    padding: 5rem 4rem; text-align: center;
-    position: relative; overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .contact-box::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(100,255,218,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .contact-box h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: clamp(1.9rem, 4vw, 3.2rem);
-    letter-spacing: -0.02em; margin-bottom: 1rem; color: var(--text);
-    position: relative;
-  }
-  .contact-box h2 span {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .contact-box > p { color: var(--muted); max-width: 400px; margin: 0 auto 2.5rem; font-size: 0.95rem; position: relative; }
-  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
-  .contact-chip {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: 'DM Mono', monospace; font-size: 0.77rem;
-    letter-spacing: 0.06em; text-decoration: none;
-    padding: 0.75rem 1.5rem; border-radius: 0.3rem;
-    border: 1px solid var(--border2); color: var(--muted);
-    transition: all 0.22s;
-  }
-  .contact-chip:hover { color: var(--accent); border-color: var(--accent); background: rgba(100,255,218,0.07); transform: translateY(-2px); }
-  .contact-chip svg { width: 14px; height: 14px; }
-
-  /* ── FOOTER ── */
-  footer { border-top: 1px solid var(--border); padding: 2rem 0; position: relative; z-index: 1; }
-  footer .container { display: flex; justify-content: space-between; align-items: center; }
-  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .skills-grid { grid-template-columns: 1fr; }
-    .proj-card { grid-template-columns: 1fr; }
-    .proj-lang { text-align: left; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .contact-box { padding: 3rem 1.5rem; }
-    footer .container { flex-direction: column; gap: 0.4rem; text-align: center; }
-    .hero { padding-top: 6rem; }
-    .scroll-hint { display: none; }
+  /* responsive */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 22px; }
+    nav a { margin-left: 16px; font-size: 14px; }
+    nav a.opt { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 52px 0 56px; }
+    h1 { font-size: 40px; }
+    .head-row { display: none; }
+    .job, .sk, .proj { grid-template-columns: 1fr; row-gap: 6px; border-top: 0; }
+    .exp-list, .skill-list, .proj-list { border-top: 2px solid var(--rule-strong); }
+    .job .date .tag-now { display: inline-block; margin: 0 0 0 8px; }
+    .proj .no { padding-top: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact .big { font-size: 30px; }
+    header .wrap { gap: 12px; }
+    .count { display: none; }
+    h2 { font-size: 28px; }
+    section { padding: 56px 0 16px; }
   }
 </style>
 </head>
 <body>
 
-<div class="mesh"></div>
-
-<!-- ── NAV ── -->
-<nav>
-  <div class="container">
-    <div class="nav-logo">MyPortfolio</div>
-    <ul class="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">My<b>Portfolio</b></a>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a class="opt" href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-tag">Available for opportunities</div>
-      <p class="hero-greeting">Hi, my name is</p>
-      <h1>Rami Khayata.<br><span class="dim">I build things for the web.</span></h1>
-      <p class="hero-sub">
-        A bilingual <strong>Data Entry Specialist</strong> and full-stack web developer. I keep large
-        volumes of applicant and employee data accurate and organized, and I build web applications with
-        <strong>React, Node.js & MongoDB</strong>, with a focus on clean MVC architecture and scalable REST APIs.
-      </p>
-      <div class="hero-cta">
-        <a href="#experience" class="btn btn-primary">View My Experience</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch →</a>
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <h1>I keep records accurate, <span>and I build the software</span> that keeps them.</h1>
+      <p class="lede">I'm Rami Khayata, a <strong>Data Entry Specialist</strong> in Beirut. I handle applicant and employee data for a living, and I write full-stack web apps with <strong>React, Node.js and MongoDB</strong>.</p>
+      <div class="actions">
+        <a class="btn" href="#experience">See my experience</a>
+        <a class="link" href="mailto:rami.khayata49@gmail.com">rami.khayata49@gmail.com</a>
       </div>
     </div>
-  </div>
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    <span>scroll</span>
-  </div>
-</section>
-
-<!-- ── SKILLS ── -->
-<section id="skills" class="section-line">
-  <div class="container">
-    <div class="sec-label">01. Skills</div>
-    <h2 class="sec-title">What I work with</h2>
-    <p class="sec-desc">Accurate data entry and HR administration on one side, and the MERN stack with an MVC-first mindset on the other.</p>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">▦</div>
-        <h3>Data Entry & Excel</h3>
-        <p>Entering, cleaning, and validating large volumes of applicant and employee data, and turning it into clear reports.</p>
-        <div class="skill-tags"><span class="skill-tag">VLOOKUP</span><span class="skill-tag">XLOOKUP</span><span class="skill-tag">COUNTIFS</span><span class="skill-tag">Pivot Tables</span><span class="skill-tag">Data Validation</span><span class="skill-tag">Conditional Formatting</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">✦</div>
-        <h3>HR & Recruitment</h3>
-        <p>Posting job ads, shortlisting candidates, scheduling interviews, and keeping employee records and insurance policies up to date.</p>
-        <div class="skill-tags"><span class="skill-tag">Job Posting</span><span class="skill-tag">Shortlisting</span><span class="skill-tag">Scheduling</span><span class="skill-tag">Insurance</span><span class="skill-tag">LinkedIn Content</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(233,196,106,0.08)">⛁</div>
-        <h3>SQL Databases</h3>
-        <p>Designing and maintaining relational databases for client and document tracking, with daily queries for search, updates, and reporting.</p>
-        <div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">JOINs</span><span class="skill-tag">CRUD</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⚙</div>
-        <h3>ERP & Internal Systems</h3>
-        <p>Working in internal HR databases and an embassy visa management system, plus the Odoo HR modules.</p>
-        <div class="skill-tags"><span class="skill-tag">Odoo</span><span class="skill-tag">Recruitment</span><span class="skill-tag">Employees</span><span class="skill-tag">Documents</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">✉</div>
-        <h3>MS Office & Email</h3>
-        <p>Everyday office tools for documents, mail merges, scheduling, and keeping a busy inbox under control.</p>
-        <div class="skill-tags"><span class="skill-tag">Word</span><span class="skill-tag">Mail Merge</span><span class="skill-tag">Outlook</span><span class="skill-tag">Access</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(233,196,106,0.08)">◐</div>
-        <h3>Communication</h3>
-        <p>Following up with candidates, workers, and other departments in Arabic and English, while keeping sensitive information confidential.</p>
-        <div class="skill-tags"><span class="skill-tag">Arabic (Native)</span><span class="skill-tag">English</span><span class="skill-tag">Confidentiality</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⚛</div>
-        <h3>React</h3>
-        <p>Building dynamic UIs with hooks, component architecture, and state management. Vite for fast dev experience.</p>
-        <div class="skill-tags"><span class="skill-tag">Hooks</span><span class="skill-tag">Vite</span><span class="skill-tag">Recharts</span><span class="skill-tag">Tailwind</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⬡</div>
-        <h3>Node.js & Express</h3>
-        <p>Crafting scalable REST APIs with MVC structure, JWT authentication, middleware design, and clean routing.</p>
-        <div class="skill-tags"><span class="skill-tag">Express</span><span class="skill-tag">JWT</span><span class="skill-tag">Bcrypt</span><span class="skill-tag">REST</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">◈</div>
-        <h3>MongoDB</h3>
-        <p>Flexible NoSQL data modeling with Mongoose. Schema design, relations, and aggregation pipelines.</p>
-        <div class="skill-tags"><span class="skill-tag">Mongoose</span><span class="skill-tag">Atlas</span><span class="skill-tag">ODM</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(233,196,106,0.08)">▲</div>
-        <h3>TypeScript</h3>
-        <p>Writing type-safe, maintainable code across both frontend and backend projects.</p>
-        <div class="skill-tags"><span class="skill-tag">Types</span><span class="skill-tag">Interfaces</span><span class="skill-tag">Generics</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(87,203,255,0.08)">◻</div>
-        <h3>Docker</h3>
-        <p>Containerizing applications for consistent environments. Docker Compose for multi-service orchestration.</p>
-        <div class="skill-tags"><span class="skill-tag">Compose</span><span class="skill-tag">Containers</span><span class="skill-tag">Volumes</span><span class="skill-tag">Git</span><span class="skill-tag">Postman</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon" style="background:rgba(100,255,218,0.08)">⌘</div>
-        <h3>Python</h3>
-        <p>Systems programming and desktop tooling. Tkinter GUIs, socket networking, and file I/O.</p>
-        <div class="skill-tags"><span class="skill-tag">Tkinter</span><span class="skill-tag">Sockets</span><span class="skill-tag">CLI</span></div>
-      </div>
+    <div class="art-panel">
+      <div class="cap">record 1 / incoming records, filed as they arrive</div>
+      <div id="hero-art" aria-hidden="true"></div>
     </div>
   </div>
-</section>
 
-<!-- ── EXPERIENCE ── -->
-<section id="experience" class="section-line">
-  <div class="container">
-    <div class="sec-label">02. Experience</div>
-    <h2 class="sec-title">Where I've worked</h2>
-    <p class="sec-desc">From recruitment data and HR administration to visa processing and backend development.</p>
+  <section id="experience" class="exp">
+    <div class="sh"><h2>Experience</h2><span class="count">3 entries</span></div>
+    <div class="head-row"><span>period</span><span>role</span><span>what I do</span></div>
     <div class="exp-list">
-
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3 class="exp-role">Data Entry Specialist <span>@ The Concept</span><span class="current-badge">Current</span></h3>
-          <div class="exp-date">July 2026 - Present</div>
-        </div>
-        <div class="exp-loc">Beirut, Lebanon</div>
+      <div class="job">
+        <div class="date">Jul 2026 - present<span class="tag-now">current</span></div>
+        <div class="role"><strong>Data Entry Specialist</strong><span>The Concept, Beirut</span></div>
         <ul>
           <li>Enter, update, and maintain large volumes of applicant and employee data in Excel and the company's internal databases, following data quality standards so every record stays accurate.</li>
           <li>Post job ads on all hiring platforms, screen applications, and shortlist candidates.</li>
@@ -576,20 +258,10 @@
           <li>Keep insurance policies up to date and coordinate with the insurance broker on updates.</li>
           <li>Help create company policies, processes, and internal documents, and keep all employee and applicant information confidential.</li>
         </ul>
-        <div class="proj-stack">
-          <span class="chip chip-a">Excel</span>
-          <span class="chip chip-b">Recruitment</span>
-          <span class="chip chip-c">HR Databases</span>
-          <span class="chip chip-d">LinkedIn</span>
-        </div>
       </div>
-
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3 class="exp-role">Data Entry Specialist <span>@ Saudi Arabian Embassy</span></h3>
-          <div class="exp-date">March 2025 - April 2026</div>
-        </div>
-        <div class="exp-loc">Beirut, Lebanon</div>
+      <div class="job">
+        <div class="date">Mar 2025 - Apr 2026</div>
+        <div class="role"><strong>Data Entry Specialist</strong><span>Saudi Arabian Embassy, Beirut</span></div>
         <ul>
           <li>Processed five categories of visa applications (Work, Family, Personal Invitation, Governmental Invitation, and Business Visit), making sure every file met embassy requirements before submission.</li>
           <li>Maintained a relational SQL database of client profiles, passport details, visa types, and required documents, running daily INSERT, UPDATE, DELETE, and SELECT queries with JOINs.</li>
@@ -598,208 +270,407 @@
           <li>Managed the Mosadaqa certification process for work visa applicants, from creating online accounts to scanning and uploading educational certificates.</li>
           <li>Communicated with applicants and other departments in Arabic and English, and kept sensitive personal and governmental information strictly confidential.</li>
         </ul>
-        <div class="proj-stack">
-          <span class="chip chip-b">SQL</span>
-          <span class="chip chip-a">Visa Processing</span>
-          <span class="chip chip-c">Document Management</span>
-          <span class="chip chip-d">Confidentiality</span>
-        </div>
       </div>
-
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3 class="exp-role">Software Developer <span>@ Areeba Solutions</span></h3>
-          <div class="exp-date">June 2024 - October 2024</div>
-        </div>
-        <div class="exp-loc">Beirut, Lebanon</div>
+      <div class="job">
+        <div class="date">Jun 2024 - Oct 2024</div>
+        <div class="role"><strong>Software Developer</strong><span>Areeba Solutions, Beirut</span></div>
         <ul>
           <li>Developed and maintained backend services with Node.js and Express following MVC architecture.</li>
           <li>Built REST APIs for client applications and secure authentication flows using JWT with access and refresh tokens.</li>
           <li>Worked with MongoDB for data modeling, query optimization, and performance tuning, and used Docker for deployment.</li>
           <li>Solved complex issues with the team and tested API endpoints in Postman for stability.</li>
         </ul>
-        <div class="proj-stack">
-          <span class="chip chip-c">Node.js</span>
-          <span class="chip chip-c">Express</span>
-          <span class="chip chip-b">MongoDB</span>
-          <span class="chip chip-d">Docker</span>
-        </div>
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── PROJECTS ── -->
-<section id="projects" class="section-line">
-  <div class="container">
-    <div class="sec-label">03. Work</div>
-    <h2 class="sec-title">Projects I've Built</h2>
-    <p class="sec-desc">Real applications built from scratch, each one a step forward in mastering the full stack.</p>
-    <div class="projects-list">
-
-      <div class="proj-card">
-        <div>
-          <div class="proj-num">01 / Marketplace App</div>
-          <h3 class="proj-name">RamiKart</h3>
-          <p class="proj-desc">A full-stack marketplace web application with a React frontend and a Node.js + Express backend. Structured with clean Frontend/Backend MVC separation. Includes a Postman collection for API testing and Docker Compose support for containerised deployment.</p>
-          <div class="proj-stack">
-            <span class="chip chip-a">React</span>
-            <span class="chip chip-c">Node.js</span>
-            <span class="chip chip-c">Express</span>
-            <span class="chip chip-b">TypeScript</span>
-            <span class="chip chip-d">Docker</span>
-            <span class="chip chip-d">Postman</span>
-          </div>
-          <a href="https://github.com/programmableapple/RamiKart" target="_blank" class="gh-link">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            View on GitHub
-          </a>
-        </div>
-        <div><span class="proj-lang">TypeScript 87%<br>JavaScript 12%</span></div>
-      </div>
-
-      <div class="proj-card">
-        <div>
-          <div class="proj-num">02 / FinTech App</div>
-          <h3 class="proj-name">Momentum: Financial Advisor</h3>
-          <p class="proj-desc">A premium financial management platform with a glassmorphism UI. Features real-time balance tracking, savings goal calculations, subscription detection, and beautiful data visualisations with Recharts. Secured with JWT authentication and Bcrypt password hashing. Full MERN stack.</p>
-          <div class="proj-stack">
-            <span class="chip chip-a">React 19</span>
-            <span class="chip chip-c">Node.js</span>
-            <span class="chip chip-c">MongoDB</span>
-            <span class="chip chip-b">TypeScript</span>
-            <span class="chip chip-a">Tailwind</span>
-            <span class="chip chip-d">JWT</span>
-            <span class="chip chip-d">Recharts</span>
-          </div>
-          <a href="https://github.com/programmableapple/financialAdvisor" target="_blank" class="gh-link">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            View on GitHub
-          </a>
-        </div>
-        <div><span class="proj-lang">TypeScript 83%<br>JavaScript 14%</span></div>
-      </div>
-
-      <div class="proj-card">
-        <div>
-          <div class="proj-num">03 / Systems &amp; Networking</div>
-          <h3 class="proj-name">FileSharingPlatform</h3>
-          <p class="proj-desc">A client-server file sharing system built in Python. Supports uploading, downloading, deleting, and overwriting duplicate files. Features a Tkinter GUI on the client side and a custom server using Python's socket module, showing an understanding of low-level networking and file I/O.</p>
-          <div class="proj-stack">
-            <span class="chip chip-b">Python</span>
-            <span class="chip chip-b">Tkinter</span>
-            <span class="chip chip-d">Sockets</span>
-            <span class="chip chip-c">File I/O</span>
-            <span class="chip chip-c">Client-Server</span>
-          </div>
-          <a href="https://github.com/programmableapple/FileSharingPlatform" target="_blank" class="gh-link">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            View on GitHub
-          </a>
-        </div>
-        <div><span class="proj-lang">Python 100%</span></div>
-      </div>
-
-      <div class="proj-card">
-        <div>
-          <div class="proj-num">04 / Client Project</div>
-          <h3 class="proj-name">Attorney Portfolio Hub <span class="wip-badge">Work in Progress</span></h3>
-          <p class="proj-desc">A professional web platform currently in active development, built as a centralised hub for attorneys. Full-stack MERN application structured with Docker Compose and a clean TypeScript codebase across both the frontend and backend.</p>
-          <div class="proj-stack">
-            <span class="chip chip-a">React</span>
-            <span class="chip chip-c">Node.js</span>
-            <span class="chip chip-c">MongoDB</span>
-            <span class="chip chip-b">TypeScript</span>
-            <span class="chip chip-d">Docker</span>
-          </div>
-          <a href="https://github.com/programmableapple/attorney-portfolio" target="_blank" class="gh-link">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            View on GitHub
-          </a>
-        </div>
-        <div><span class="proj-lang">TypeScript 82%<br>JavaScript 14%</span></div>
-      </div>
-
+  <section id="skills" class="skills">
+    <div class="sh"><h2>Skills</h2><span class="count">grouped by use</span></div>
+    <div class="head-row"><span>area</span><span>tools and methods</span><span>used at</span></div>
+    <div class="skill-list">
+      <div class="sk"><b>Data entry &amp; Excel</b><span>VLOOKUP, XLOOKUP, COUNTIF, COUNTIFS, IF, pivot tables, data validation, conditional formatting</span><span class="used">The Concept, Embassy</span></div>
+      <div class="sk"><b>HR &amp; recruitment</b><span>Job posting, candidate shortlisting, interview and meeting scheduling, candidate follow-up, employee records, insurance coordination, LinkedIn hiring content</span><span class="used">The Concept</span></div>
+      <div class="sk"><b>SQL databases</b><span>MySQL, PostgreSQL, JOINs, INSERT / UPDATE / DELETE, reporting queries, database modeling</span><span class="used">Embassy</span></div>
+      <div class="sk"><b>ERP &amp; internal systems</b><span>Odoo (Employees, Recruitment, Documents), internal HR databases, visa management system</span><span class="used">The Concept, Embassy</span></div>
+      <div class="sk"><b>MS Office &amp; email</b><span>Word (mail merge), Outlook, Access, inbox and calendar management</span><span class="used">The Concept, Embassy</span></div>
+      <div class="sk"><b>Communication</b><span>Arabic (native) and English, written and spoken; confidentiality and data security</span><span class="used">Every role</span></div>
+      <div class="sk"><b>Web development</b><span>React, Node.js, Express, MongoDB, Mongoose, TypeScript, JWT, bcrypt, REST APIs, MVC</span><span class="used">Areeba, projects</span></div>
+      <div class="sk"><b>Tooling</b><span>Docker and Compose, Git, Postman, Linux virtualisation, Python (Tkinter, sockets)</span><span class="used">Areeba, projects</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── ABOUT ── -->
-<section id="about" class="section-line">
-  <div class="container">
-    <div class="sec-label">04. About</div>
-    <h2 class="sec-title">The person behind the work</h2>
+  <section id="projects" class="projects">
+    <div class="sh"><h2>Projects</h2><span class="count">5 entries / github.com/programmableapple</span></div>
+    <div class="head-row"><span>no.</span><span>project</span><span>stack</span></div>
+    <div class="proj-list">
+      <div class="proj">
+        <div class="no">01</div>
+        <div><h3>CV Reader<span class="kind">HR automation, built at The Concept</span><span class="private">internal tool</span></h3>
+          <p>Turns scanned, hand-annotated CVs of rejected applicants into an Excel file that imports straight into Odoo Recruitment, for English and Arabic CVs. HR's handwritten codes for the job, source, refuse reason and dates become exact Odoo values, and anything uncertain is flagged instead of guessed.</p>
+          <ol class="process">
+            <li><span class="step">step 1</span><span><b>Scan.</b> The rejected CVs go into one folder as PDFs.</span></li>
+            <li><span class="step">step 2</span><span><b>Read.</b> Claude reads the printed details and HR's handwriting, then a separate second check reads the CV again on its own.</span></li>
+            <li><span class="step">step 3</span><span><b>Build.</b> A PowerShell program maps every code to an Odoo value (137 refuse reasons, 18 degrees, every job and department), applies the business rules, and checks every cell.</span></li>
+            <li><span class="step">step 4</span><span><b>Review.</b> Risky cells are coloured orange (re-check the paper) or yellow (a rule or default was used), and a Review Flags sheet lists each reason.</span></li>
+            <li><span class="step">step 5</span><span><b>Import.</b> The sheet imports into Odoo Recruitment, and exported CVs are logged so no one is imported twice.</span></li>
+          </ol>
+        </div>
+        <div class="stack"></div>
+      </div>
+      <div class="proj">
+        <div class="no">02</div>
+        <div><h3>RamiKart<span class="kind">marketplace app</span></h3>
+          <p>A full-stack marketplace with a React frontend and a Node.js and Express backend, organised with a clean frontend and backend MVC split. Ships with a Postman collection for API testing and Docker Compose for containerised deployment.</p>
+          <a class="gh" href="https://github.com/programmableapple/RamiKart" target="_blank" rel="noopener">View on GitHub <span class="arr">→</span></a></div>
+        <div class="stack"><em>TypeScript 87%, JavaScript 12%</em>React, Node.js, Express, Docker, Postman</div>
+      </div>
+      <div class="proj">
+        <div class="no">03</div>
+        <div><h3>Momentum: Financial Advisor<span class="kind">fintech app</span></h3>
+          <p>A personal finance platform with real-time balance tracking, savings goal calculations, subscription detection, and charts built with Recharts. Secured with JWT authentication and bcrypt password hashing.</p>
+          <a class="gh" href="https://github.com/programmableapple/financialAdvisor" target="_blank" rel="noopener">View on GitHub <span class="arr">→</span></a></div>
+        <div class="stack"><em>TypeScript 83%, JavaScript 14%</em>React 19, Node.js, MongoDB, Tailwind, JWT, Recharts</div>
+      </div>
+      <div class="proj">
+        <div class="no">04</div>
+        <div><h3>FileSharingPlatform<span class="kind">systems and networking</span></h3>
+          <p>A client-server file sharing system in Python. Supports uploading, downloading, deleting, and overwriting duplicate files, with a Tkinter interface on the client and a custom server built on Python's socket module.</p>
+          <a class="gh" href="https://github.com/programmableapple/FileSharingPlatform" target="_blank" rel="noopener">View on GitHub <span class="arr">→</span></a></div>
+        <div class="stack"><em>Python 100%</em>Tkinter, sockets, file I/O, client-server</div>
+      </div>
+      <div class="proj">
+        <div class="no">05</div>
+        <div><h3>Attorney Portfolio Hub<span class="kind">client project</span><span class="wip">in progress</span></h3>
+          <p>A professional web platform in active development, built as a central hub for attorneys. A full-stack MERN application with Docker Compose and TypeScript across the frontend and backend.</p>
+          <a class="gh" href="https://github.com/programmableapple/attorney-portfolio" target="_blank" rel="noopener">View on GitHub <span class="arr">→</span></a></div>
+        <div class="stack"><em>TypeScript 82%, JavaScript 14%</em>React, Node.js, MongoDB, Docker</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sh"><h2>About</h2><span class="count">record no. 002</span></div>
     <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a bilingual (Arabic/English) <strong>Data Entry Specialist</strong> at The Concept, where I manage applicant and employee data, support recruitment, and create LinkedIn content for hiring. Before that, I processed visa applications and maintained a SQL database at the Saudi Arabian Embassy.</p>
-        <p>I'm also a full-stack developer with hands-on experience building <strong>web applications</strong> using the MERN stack. I prefer structuring code the MVC way: clean, modular, and built to scale. I hold a BS in Computer Science from Haigazian University.</p>
-        <p>My journey started with Python, exploring networking fundamentals and desktop GUI development. From there I moved into web development, where I found my passion for building APIs and <strong>reactive frontends</strong> that actually feel good to use.</p>
-        <p>I'm actively expanding into <strong>Docker and Linux virtualisation</strong>, because understanding how apps are deployed and containerised is just as important to me as writing the code itself.</p>
-        <div class="about-stats">
-          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects Built</div></div>
-          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Data Entry Roles</div></div>
-          <div class="stat"><div class="stat-num">MVC</div><div class="stat-label">Architecture</div></div>
-          <div class="stat"><div class="stat-num">MERN</div><div class="stat-label">Core Stack</div></div>
-        </div>
-      </div>
       <div>
-        <div class="learning-card">
-          <h3>Currently Learning & Growing</h3>
-          <div class="learn-item"><div class="dot dot-a"></div><span>Docker & container orchestration with Compose</span></div>
-          <div class="learn-item"><div class="dot dot-b"></div><span>Linux system administration & virtualisation</span></div>
-          <div class="learn-item"><div class="dot dot-c"></div><span>Advanced MongoDB aggregation & indexing</span></div>
-          <div class="learn-item"><div class="dot dot-a"></div><span>TypeScript patterns & type-safe APIs</span></div>
-          <div class="learn-item"><div class="dot dot-b"></div><span>CI/CD pipelines and deployment workflows</span></div>
-          <div class="learn-item"><div class="dot dot-c"></div><span>React performance optimisation & testing</span></div>
-        </div>
-        <div class="gh-card">
-          <div class="gh-card-label">GitHub</div>
-          <a href="https://github.com/programmableapple" target="_blank">
-            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            <div>
-              <div class="gh-handle">programmableapple</div>
-              <div class="gh-url">github.com/programmableapple</div>
-            </div>
-          </a>
-        </div>
+        <p>I'm a bilingual <strong>Data Entry Specialist</strong> at The Concept, where I look after applicant and employee data, support recruitment from the job ad to the interview, and write LinkedIn content for hiring. Before that, I spent over a year processing visa files and maintaining a SQL database at the Saudi Arabian Embassy.</p>
+        <p>I studied Computer Science at Haigazian University, and I still build <strong>full-stack web applications</strong> with the MERN stack. I like code the way I like a spreadsheet: structured, clean, and easy for the next person to follow.</p>
+        <p>Right now I'm going deeper into Docker, Linux, and deployment, because knowing how an app runs matters as much to me as writing it.</p>
       </div>
+      <dl class="facts">
+        <div class="cap">at a glance</div>
+        <div class="row"><dt>current role</dt><dd>Data Entry Specialist, The Concept <span class="tag-now">since Jul 2026</span></dd></div>
+        <div class="row"><dt>based in</dt><dd>Beirut, Lebanon</dd></div>
+        <div class="row"><dt>languages</dt><dd>Arabic (native), English</dd></div>
+        <div class="row"><dt>education</dt><dd>BS Computer Science, Haigazian University</dd></div>
+        <div class="row"><dt>roles</dt><dd>3, including 2 in data entry</dd></div>
+        <div class="row"><dt>projects</dt><dd>5, including 4 on GitHub</dd></div>
+        <div class="row"><dt>core stack</dt><dd>MERN, MVC architecture</dd></div>
+        <div class="row"><dt>learning</dt><dd>Docker Compose, Linux, CI/CD, testing</dd></div>
+        <div class="row"><dt>github</dt><dd><a class="link" href="https://github.com/programmableapple" target="_blank" rel="noopener">programmableapple</a></dd></div>
+      </dl>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact" class="section-line">
-  <div class="container">
-    <div class="contact-box">
-      <div class="sec-label" style="justify-content:center;margin-bottom:1.1rem;">05. What's Next?</div>
-      <h2>Get In <span>Touch</span></h2>
-      <p>I'm open to opportunities in data entry, HR administration, and web development. My inbox is always open.</p>
-      <div class="contact-links">
-        <a href="https://github.com/programmableapple" target="_blank" class="contact-chip">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="mailto:rami.khayata49@gmail.com" class="contact-chip">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          rami.khayata49@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/rami-khayata-60704a18a" target="_blank" class="contact-chip">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-      </div>
+  <section id="contact" class="contact">
+    <p class="cap" style="border:0;padding:0 0 18px">contact</p>
+    <p class="big">Have a role in data entry, HR administration, or web development? Contact me at <a href="mailto:rami.khayata49@gmail.com">rami.khayata49@gmail.com</a></p>
+    <div class="elsewhere">
+      <a class="link" href="https://www.linkedin.com/in/rami-khayata-60704a18a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/programmableapple" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── FOOTER ── -->
+</main>
+
 <footer>
-  <div class="container">
-    <div class="footer-copy">© 2026 Rami Khayata. All rights reserved</div>
-    <div class="footer-copy">github.com/programmableapple</div>
+  <div class="wrap">
+    <span>© 2026 Rami Khayata. Beirut, Lebanon.</span>
   </div>
 </footer>
 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+<script>
+/* ═══ RULED DRIFT: shared generative core (p5.js global mode) ═══ */
+let A = {
+  piece: 'drift', seed: 2026, density: 1, turbulence: 1, speed: 1, calm: 0.42, highlights: 5,
+  bg: '#121513', ink: '#E4E7E0', accent: '#7D99CF'
+};
+let S = {};
+
+function hexA(h, a) { const c = color(h); c.setAlpha(a); return c; }
+function sstep(a, b, x) { const t = constrain((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+function calmEnv(x) {
+  if (A.calm <= 0) return 1;
+  const c = A.calm * width;
+  return 0.06 + 0.94 * sstep(c - width * 0.12, c + width * 0.22, x);
+}
+
+function artInit() {
+  randomSeed(A.seed); noiseSeed(A.seed); noiseDetail(4, 0.5);
+  S = { t: random(100) };
+  if (A.piece === 'drift') initDrift();
+  else if (A.piece === 'stream') initStream();
+  else initContour();
+  background(A.bg);
+}
+function artStep() {
+  if (A.piece === 'drift') drawDrift();
+  else if (A.piece === 'stream') drawStream();
+  else drawContour();
+}
+
+/* ── Drift: the ruled sheet bends under the field ── */
+function initDrift() {
+  const rows = max(12, round(40 * A.density * height / 900));
+  S.rows = rows; S.gap = height / (rows + 1); S.step = 6;
+  S.phase = []; for (let i = 0; i < rows; i++) S.phase.push(random(1000));
+  S.cols = [0.14, 0.27, 0.58, 0.71, 0.86].map(f => (f + random(-0.015, 0.015)) * width);
+  S.entries = new Set();
+  const k = min(A.highlights, rows - 4);
+  for (let e = 0; e < k; e++) {
+    const band = (rows - 4) / max(1, k);
+    S.entries.add(constrain(floor(2 + band * e + random(band * 0.2, band * 0.8)), 2, rows - 3));
+  }
+}
+function driftY(i, x) {
+  const e = calmEnv(x);
+  const n1 = (noise(x * 0.0019, i * 0.075, S.t) - 0.5) * 2;
+  const n2 = (noise(x * 0.0085 + 31, i * 0.21 + S.phase[i] * 0.001, S.t * 1.9) - 0.5) * 2;
+  return (i + 1) * S.gap + (n1 + n2 * 0.22) * S.gap * 9 * A.turbulence * e * e;
+}
+function drawDrift() {
+  background(A.bg);
+  S.t += 0.0022 * A.speed;
+  noFill(); strokeWeight(1);
+  for (const cx of S.cols) {
+    const e = calmEnv(cx);
+    stroke(hexA(A.ink, 16 + 22 * e));
+    beginShape(); vertex(cx, 0);
+    for (let i = 0; i < S.rows; i++) {
+      const dx = (noise(cx * 0.01, i * 0.12, S.t * 1.3) - 0.5) * 2 * S.gap * 3 * A.turbulence * e;
+      vertex(cx + dx, driftY(i, cx));
+    }
+    vertex(cx, height); endShape();
+  }
+  for (let i = 0; i < S.rows; i++) {
+    const entry = S.entries.has(i);
+    if (entry) { stroke(hexA(A.accent, 225)); strokeWeight(1.5); }
+    else { stroke(hexA(A.ink, 46)); strokeWeight(0.9); }
+    beginShape();
+    for (let x = -S.step; x <= width + S.step; x += S.step) vertex(x, driftY(i, x));
+    endShape();
+    if (entry) {
+      noStroke(); fill(A.accent);
+      for (const cx of S.cols) { if (calmEnv(cx) < 0.25) continue; rect(cx - 3, driftY(i, cx) - 3, 6, 6); }
+      noFill();
+    }
+  }
+}
+
+/* ── Stream: raw records wander in and get filed ── */
+function initStream() {
+  const gx0 = max(A.calm, 0.5) * width + width * 0.04, gx1 = width * 0.94;
+  const gy0 = height * 0.12, gy1 = height * 0.88;
+  S.cx = max(3, round(5 * A.density));
+  S.cw = (gx1 - gx0) / S.cx;
+  S.cy = max(4, round((gy1 - gy0) / max(26, S.cw * 0.34)));
+  S.ch = (gy1 - gy0) / S.cy;
+  S.g = { x0: gx0, y0: gy0 };
+  S.count = new Array(S.cx * S.cy).fill(0); S.cap = 12;
+  S.p = []; const n = max(160, round(900 * A.density * (width * height) / (1600 * 900)));
+  for (let i = 0; i < n; i++) S.p.push(spawnP(true));
+  for (let k = 0; k < 600; k++) updateStream();
+}
+function spawnP(anywhere) {
+  const y = random(height * 0.06, height * 0.94);
+  return { x: anywhere ? random(-20, S.g.x0) : random(-40, 0), y: y, lane: y,
+           mode: 0, tx: 0, ty: 0, cell: -1, px: 0, py: 0 };
+}
+function updateStream() {
+  S.t += 0.0016 * A.speed;
+  for (const q of S.p) {
+    q.px = q.x; q.py = q.y;
+    if (q.mode === 0) {
+      const a = (noise(q.x * 0.0028, q.y * 0.0028, S.t) - 0.5) * PI * 2.2 * A.turbulence;
+      q.x += (cos(a) * 0.8 + 0.9) * 1.7 * A.speed;
+      q.y += (sin(a) * 1.7 + (q.lane - q.y) * 0.018) * A.speed;
+      if (q.y < 0 || q.y > height) { Object.assign(q, spawnP(false)); q.px = q.x; q.py = q.y; continue; }
+      if (q.x > S.g.x0 - 30) {
+        const r = constrain(floor((q.y - S.g.y0) / S.ch), 0, S.cy - 1);
+        let best = -1, bc = 1e9;
+        for (let c = 0; c < S.cx; c++) { const k = r * S.cx + c; const v = S.count[k] + random(0.9); if (v < bc) { bc = v; best = k; } }
+        q.cell = best; q.mode = 1;
+        q.tx = S.g.x0 + (best % S.cx + 0.5) * S.cw;
+        q.ty = S.g.y0 + (floor(best / S.cx) + 0.5) * S.ch;
+      }
+    } else {
+      q.x += (q.tx - q.x) * 0.07 * A.speed; q.y += (q.ty - q.y) * 0.07 * A.speed;
+      if (abs(q.x - q.tx) + abs(q.y - q.ty) < 1.5) {
+        S.count[q.cell] = min(S.cap, S.count[q.cell] + 1);
+        Object.assign(q, spawnP(false)); q.px = q.x; q.py = q.y;
+      }
+    }
+  }
+  for (let k = 0; k < S.count.length; k++) S.count[k] *= 0.996;
+}
+function drawStream() {
+  updateStream();
+  noStroke(); fill(hexA(A.bg, 34)); rect(0, 0, width, height);
+  strokeWeight(1.3);
+  for (const q of S.p) {
+    if (q.mode === 0) stroke(hexA(A.ink, 30 + 120 * calmEnv(q.x)));
+    else stroke(hexA(A.accent, 200));
+    line(q.px, q.py, q.x, q.y);
+  }
+  for (let r = 0; r < S.cy; r++) for (let c = 0; c < S.cx; c++) {
+    const k = r * S.cx + c, x = S.g.x0 + c * S.cw, y = S.g.y0 + r * S.ch;
+    noStroke(); fill(A.bg); rect(x + 1, y + 1, S.cw - 2, S.ch - 2);
+    const f = S.count[k] / S.cap;
+    fill(hexA(A.accent, 30 + 160 * f));
+    rect(x + 5, y + 5, (S.cw - 10) * f, S.ch - 10);
+  }
+  stroke(hexA(A.ink, 38)); strokeWeight(1); noFill();
+  for (let c = 0; c <= S.cx; c++) { const x = S.g.x0 + c * S.cw; line(x, S.g.y0, x, S.g.y0 + S.cy * S.ch); }
+  for (let r = 0; r <= S.cy; r++) { const y = S.g.y0 + r * S.ch; line(S.g.x0, y, S.g.x0 + S.cx * S.cw, y); }
+  stroke(hexA(A.accent, 235)); strokeWeight(2.2);
+  for (const q of S.p) if (q.mode === 1) point(q.x, q.y);
+}
+
+/* ── Contour: the dataset read as isolines ── */
+function initContour() {
+  S.res = constrain(round(8 / A.density), 5, 18);
+  S.levels = 18; S.hi = floor(random(7, 11));
+  S.nx = ceil(width / S.res) + 1; S.ny = ceil(height / S.res) + 1;
+  S.v = new Float32Array(S.nx * S.ny);
+}
+function drawContour() {
+  background(A.bg);
+  S.t += 0.0012 * A.speed;
+  const sc = 0.0026 * A.turbulence;
+  for (let j = 0; j < S.ny; j++) for (let i = 0; i < S.nx; i++) {
+    const x = i * S.res, y = j * S.res;
+    const wx = noise(x * sc * 0.6 + 11, y * sc * 0.6, S.t) * 2 - 1;
+    const wy = noise(x * sc * 0.6, y * sc * 0.6 + 57, S.t) * 2 - 1;
+    S.v[j * S.nx + i] = noise(x * sc + wx * 0.9, y * sc + wy * 0.9, S.t * 0.6);
+  }
+  stroke(hexA(A.ink, 16)); strokeWeight(1);
+  for (let y = 28; y < height; y += 28) line(0, y, width, y);
+  for (let L = 0; L < S.levels; L++) {
+    const lv = 0.3 + L * (0.4 / (S.levels - 1));
+    if (L === S.hi) { stroke(hexA(A.accent, 230)); strokeWeight(1.6); }
+    else { stroke(hexA(A.ink, L % 4 === 0 ? 90 : 48)); strokeWeight(L % 4 === 0 ? 1.1 : 0.8); }
+    march(lv);
+  }
+  if (A.calm > 0) {
+    const c = color(A.bg), r = red(c), g = green(c), b = blue(c);
+    const gr = drawingContext.createLinearGradient(0, 0, width, 0);
+    gr.addColorStop(0, `rgba(${r},${g},${b},0.94)`);
+    gr.addColorStop(max(0.01, A.calm - 0.1), `rgba(${r},${g},${b},0.8)`);
+    gr.addColorStop(min(0.99, A.calm + 0.25), `rgba(${r},${g},${b},0)`);
+    gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    drawingContext.fillStyle = gr; drawingContext.fillRect(0, 0, width, height);
+  }
+}
+function march(lv) {
+  const R = S.res, nx = S.nx, v = S.v;
+  for (let j = 0; j < S.ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const a = v[j * nx + i], b = v[j * nx + i + 1], c = v[(j + 1) * nx + i + 1], d = v[(j + 1) * nx + i];
+    const idx = (a > lv ? 8 : 0) | (b > lv ? 4 : 0) | (c > lv ? 2 : 0) | (d > lv ? 1 : 0);
+    if (idx === 0 || idx === 15) continue;
+    const x = i * R, y = j * R;
+    const T = [x + R * (lv - a) / (b - a), y], Rt = [x + R, y + R * (lv - b) / (c - b)];
+    const B = [x + R * (lv - d) / (c - d), y + R], Lf = [x, y + R * (lv - a) / (d - a)];
+    switch (idx) {
+      case 1: case 14: seg(Lf, B); break;
+      case 2: case 13: seg(B, Rt); break;
+      case 3: case 12: seg(Lf, Rt); break;
+      case 4: case 11: seg(T, Rt); break;
+      case 5: seg(Lf, T); seg(B, Rt); break;
+      case 6: case 9: seg(T, B); break;
+      case 7: case 8: seg(Lf, T); break;
+      case 10: seg(Lf, B); seg(T, Rt); break;
+    }
+  }
+}
+function seg(p, q) { line(p[0], p[1], q[0], q[1]); }
+
+/* portfolio glue: size to the hero, pause when off screen, respect reduced motion */
+Object.assign(A, {piece:'stream', seed:2026, calm:0, density:0.8, turbulence:1, speed:1});
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastW = 0;
+function host() { return document.getElementById('hero-art'); }
+function setup() {
+  const h = host();
+  const c = createCanvas(h.clientWidth, h.clientHeight); c.parent(h);
+  pixelDensity(Math.min(2, displayDensity())); frameRate(30);
+  lastW = h.clientWidth; artInit(); artStep();
+  if (REDUCE) { noLoop(); return; }
+  new IntersectionObserver(es => es[0].isIntersecting ? loop() : noLoop()).observe(h);
+}
+function draw() { artStep(); }
+function windowResized() {
+  const h = host(); if (h.clientWidth === lastW) return;
+  lastW = h.clientWidth; resizeCanvas(h.clientWidth, h.clientHeight); artInit(); artStep();
+}
+</script>
+
+<script>
+/* Ruled Drift hover: ledger lines part around the cursor, the line you are on turns green */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'ledger-hover'; cv.setAttribute('aria-hidden', 'true');
+  const ctx = cv.getContext('2d');
+  const INK = '228,231,224', GREEN = '125,153,207';
+  let host = null, mx = 0, my = 0, tx = 0, ty = 0, fade = 0, target = 0, raf = 0, t = 0, W = 0, H = 0;
+
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function local(e) { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function enter(el, e) {
+    if (host !== el) { host = el; el.appendChild(cv); size(); local(e); mx = tx; my = ty; fade = 0; }
+    target = 1; kick();
+  }
+  function frame() {
+    raf = 0; t += 0.016;
+    fade += (target - fade) * 0.12; mx += (tx - mx) * 0.16; my += (ty - my) * 0.16;
+    ctx.clearRect(0, 0, W, H);
+    if (target === 0 && fade < 0.01) { if (cv.parentNode) cv.parentNode.removeChild(cv); host = null; return; }
+    const gap = 14, sx = Math.min(260, W * 0.22), sy = 30, on = Math.round(my / gap);
+    for (let i = 1; i * gap < H; i++) {
+      const y0 = i * gap, dyc = y0 - my, gy = Math.exp(-(dyc * dyc) / (2 * sy * sy));
+      const entry = i === on, dir = dyc < 0 ? -1 : 1;
+      ctx.beginPath();
+      for (let x = 0; x <= W + 6; x += 6) {
+        const dxc = x - mx, gx = Math.exp(-(dxc * dxc) / (2 * sx * sx));
+        const wob = Math.sin(x * 0.018 + t * 1.3 + i * 0.7) * 0.5 + Math.sin(x * 0.043 - t * 0.9 + i * 1.3) * 0.25;
+        const y = y0 + (entry ? 0 : dir * gx * gy * 10 * (0.8 + wob * 0.4)) + wob * 0.7 * gx;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      if (entry) { ctx.strokeStyle = 'rgba(' + GREEN + ',' + (0.55 * fade) + ')'; ctx.lineWidth = 1.3; }
+      else { ctx.strokeStyle = 'rgba(' + INK + ',' + ((0.03 + 0.15 * gy) * fade) + ')'; ctx.lineWidth = 0.8; }
+      ctx.stroke();
+      if (entry) {
+        ctx.fillStyle = 'rgba(' + GREEN + ',' + (0.9 * fade) + ')';
+        ctx.fillRect(mx - 3, y0 - 3, 6, 6);
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('.job, .sk, .proj, .contact').forEach(el => {
+    el.addEventListener('pointerenter', e => enter(el, e));
+    el.addEventListener('pointermove', e => { if (host === el) local(e); });
+    el.addEventListener('pointerleave', () => { if (host === el) { target = 0; kick(); } });
+  });
+  window.addEventListener('resize', () => { if (host) size(); });
+})();
+</script>
 </body>
 </html>
